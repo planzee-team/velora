@@ -4,30 +4,6 @@
 
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- loader ---------- */
-  var loader = document.getElementById('loader'),
-      done = false;
-
-  doc.classList.add('is-locked');
-
-  function finish(){
-    if (done) return;
-    done = true;
-    if (loader) loader.classList.add('is-done');
-    doc.classList.remove('is-locked');
-    doc.classList.add('is-ready');
-    setTimeout(function(){ if (loader) loader.style.display = 'none'; }, 900);
-    document.dispatchEvent(new CustomEvent('velora:ready'));
-  }
-  if (loader && !reduced){
-    var t0 = performance.now();
-    (function waitOpen(){
-      var elapsed = performance.now() - t0;
-      if ((elapsed > 600 && document.readyState === 'complete') || elapsed > 1200) finish();
-      else requestAnimationFrame(waitOpen);
-    })();
-  } else { finish(); }
-
   /* ---------- reveal ---------- */
   function reveal(els, stagger){
     if (!els || !els.length) return;

@@ -40,19 +40,6 @@ h1,h2,h3,p{margin:0}
 .wrap{padding-inline:var(--pad)}
 .mono{font-family:'Manrope','Helvetica Neue',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 
-/* ---------- loader ---------- */
-.loader{
-  position:fixed;inset:0;z-index:100;background:var(--paper);
-  display:grid;place-items:center;
-  transition:transform .9s var(--ease-out);
-  will-change:transform;
-}
-.loader__inner{display:flex;align-items:center;justify-content:center;transition:opacity .35s ease,transform .5s var(--ease)}
-.loader__mark{width:88px;height:88px;opacity:0;transform:scale(.9);animation:markIn .55s var(--ease-out) forwards}
-.loader.is-done{transform:translateY(-101%)}
-.loader.is-done .loader__inner{opacity:0;transform:translateY(-12px)}
-@keyframes markIn{to{opacity:1;transform:scale(1)}}
-
 /* ---------- scroll progress ---------- */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none}
 .progress i{display:block;height:100%;background:var(--mocha);transform:scaleX(0);transform-origin:left center}

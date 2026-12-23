@@ -1,0 +1,40 @@
+/* ============================================================
+   PRELOADER  —  isolated component
+   ------------------------------------------------------------
+   Everything the loading screen needs lives in this file only:
+   markup lives in the <div class="loader"> block at the top of
+   each page body, timing lives in preloader.js.
+
+   To swap in a real animation later (MP4 / WebM / Lottie), replace
+   the .loader__mark contents in the page bodies and, if needed, the
+   rules below. Nothing else on the site refers to these classes, so
+   the rest of the page never has to change.
+   ============================================================ */
+
+.loader{
+  position:fixed;inset:0;z-index:100;
+  background:var(--cream);
+  display:grid;place-items:center;
+  transition:transform .9s var(--ease-out);
+  will-change:transform;
+}
+.loader__inner{
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .35s ease,transform .5s var(--ease);
+}
+.loader__mark{
+  width:88px;height:88px;
+  opacity:0;transform:scale(.9);
+  animation:markIn .55s var(--ease-out) forwards;
+}
+.loader__mark img,.loader__mark video,.loader__mark svg{
+  width:100%;height:100%;object-fit:contain;display:block;
+}
+.loader.is-done{transform:translateY(-101%)}
+.loader.is-done .loader__inner{opacity:0;transform:translateY(-12px)}
+@keyframes markIn{to{opacity:1;transform:scale(1)}}
+
+@media (prefers-reduced-motion: reduce){
+  .loader{transition:none}
+  .loader__mark{animation:none;opacity:1;transform:none}
+}
