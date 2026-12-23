@@ -75,9 +75,31 @@
         grid.appendChild(empty);
       }
       setText('cPhone', c.phone);
-      setText('cInsta', c.instagram);
       setText('cAddress', c.address);
-      setText('cHours', c.hours);
+
+      var order = document.getElementById('cOrder');
+      var hint = document.getElementById('cOrderHint');
+      if (order){
+        if (tel){ order.setAttribute('href', 'tel:' + tel); if (hint) hint.parentNode.removeChild(hint); }
+        else { order.setAttribute('href', '#contact'); }
+      }
+
+      var socials = c.socials || {};
+      [].forEach.call(document.querySelectorAll('[data-social]'), function(a){
+        var url = socials[a.getAttribute('data-social')] || '';
+        var small = a.querySelector('small');
+        if (url){
+          a.setAttribute('href', url);
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener');
+          a.classList.remove('is-placeholder');
+          if (small) small.parentNode.removeChild(small);
+        } else {
+          a.setAttribute('href', '#');
+          a.classList.add('is-placeholder');
+          a.addEventListener('click', function(ev){ ev.preventDefault(); });
+        }
+      });
       if (window.Velora) window.Velora.reveal(cards, 3);
     })
     .catch(function(){
