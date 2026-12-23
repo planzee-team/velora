@@ -22,7 +22,6 @@
       node.appendChild(img);
     } else {
       node.appendChild(placeholder(tagText));
-      node.appendChild(el('span','p-media__tag', tagText || 'Placeholder image'));
     }
   }
 

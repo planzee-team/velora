@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product — VELORA</title>
+<meta name="description" content="VELORA product page. Images, description, and a call button.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Product — VELORA">
+<meta property="og:description" content="VELORA product page. Images, description, and a call button.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=1798017434">
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__mark"><img src="logo.jpg" alt="" style="width:100%;height:100%;object-fit:contain"></div>
+    <div class="loader__bar"><i id="loadBar"></i></div>
+    <div class="loader__num"><span id="loadNum">0</span> / 100</div>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label">VIEW</span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<header class="nav" id="nav">
+  <nav class="nav__links">
+    <a href="index.html#menu">Menu</a>
+    <a href="index.html#story">Story</a>
+    <a href="index.html#identity">Identity</a>
+  </nav>
+  <a class="nav__cta" href="index.html#contact">Contact</a>
+</header>
+
+<main>
+  <section class="p-hero">
+    <a class="p-back" href="index.html#menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      Back to menu
+    </a>
+    <div class="p-grid">
+      <div>
+        <div class="p-video" id="pVideo" hidden>
+          <video id="pVideoEl" playsinline muted loop preload="metadata"></video>
+          <span class="p-video__tag">Product video — 10 seconds</span>
+        </div>
+        <div class="p-media" id="pMain">
+          <span class="p-media__tag">Placeholder image</span>
+        </div>
+      </div>
+      <div class="p-head">
+        <p class="section__label mono">Menu</p>
+        <h1 class="mask"><span id="pName">—</span></h1>
+        <p class="p-price" id="pPrice">—</p>
+        <div class="p-desc" id="pDesc"></div>
+        <div class="p-specs">
+          <div><span>Size</span><span>Placeholder</span></div>
+          <div><span>Lead time</span><span>24 hours</span></div>
+          <div><span>Ordering</span><span>By phone</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-gallery" id="pGallery"></section>
+
+  <div class="p-next" id="pNext"></div>
+</main>
+
+<div class="order-bar" id="orderBar">
+  <a class="order-btn" id="orderBtn" href="#">Order by Call</a>
+  <span class="order-note" id="orderNote"></span>
+</div>
+
+<footer class="footer">
+  <div class="footer__brand"><img src="logo.jpg" alt="VELORA"></div>
+  <p>© 2026 VELORA — first draft. Content, prices and numbers are placeholders.</p>
+</footer>
+<script src="app.js?v=1798017434" defer></script>
+<script src="product.js?v=1798017434" defer></script>
+</body>
+</html>
