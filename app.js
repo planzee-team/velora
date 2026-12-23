@@ -53,7 +53,7 @@
     els.forEach(function(el,i){ setTimeout(function(){ el.classList.add('in'); }, i * 80); });
   }
   document.addEventListener('velora:ready', function(){ setTimeout(revealAboveFold, 60); });
-  if (done) revealAboveFold();
+  if (document.documentElement.classList.contains('is-ready')) revealAboveFold();
 
   /* ---------- cursor ---------- */
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
