@@ -1,0 +1,132 @@
+(function(){
+  var params = new URLSearchParams(location.search);
+  var id = params.get('id');
+  var ART = {mark:'#velora-mark', layers:'#art-layers', slice:'#art-slice'};
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function artSvg(key){
+    var svg = document.createElementNS(SVGNS,'svg');
+    svg.setAttribute('viewBox','0 0 100 100');
+    var use = document.createElementNS(SVGNS,'use');
+    use.setAttribute('href', ART[key] || ART.mark);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  function fillMedia(node, p, tagText){
+    node.innerHTML = '';
+    if (p.image){
+      var img = el('img');
+      img.src = p.image; img.alt = p.name || ''; img.decoding = 'async';
+      node.appendChild(img);
+    } else {
+      node.appendChild(artSvg(p.art));
+      node.appendChild(el('span','p-media__tag', tagText || 'صورة مؤقتة'));
+    }
+  }
+
+  function render(data){
+    var products = data.products || [];
+    var index = products.findIndex(function(p){ return p.id === id; });
+    if (index < 0){
+      document.getElementById('pName').textContent = 'المنتج مش موجود';
+      document.getElementById('pDesc').appendChild(el('p', null, 'المنتج ده مش في ملف البيانات. ارجع للمنيو واختار منتج تاني.'));
+      return;
+    }
+    var p = products[index];
+    var c = data.contact || {};
+    var tel = c.phoneIntl || '';
+
+    document.title = (p.name || 'منتج') + ' — فيلورا';
+
+    document.getElementById('pName').textContent = p.name || '—';
+    document.getElementById('pPrice').textContent = p.price || '';
+
+    var desc = document.getElementById('pDesc');
+    desc.innerHTML = '';
+    if (p.long) desc.appendChild(el('p', null, p.long));
+    if (p.desc) desc.appendChild(el('p', null, p.desc));
+    if (!p.long && !p.desc) desc.appendChild(el('p', null, 'وصف مؤقت — النص الحقيقي هيتكتب هنا.'));
+
+    fillMedia(document.getElementById('pMain'), p, 'صورة مؤقتة');
+
+    /* reserved video slot — stays hidden until products.json carries a video */
+    var vwrap = document.getElementById('pVideo');
+    var vid = document.getElementById('pVideoEl');
+    if (p.video){
+      vwrap.hidden = false;
+      vid.src = p.video;
+      vid.autoplay = true;
+      vid.setAttribute('playsinline','');
+    }
+
+    /* gallery */
+    var gal = document.getElementById('pGallery');
+    gal.innerHTML = '';
+    var shots = (p.gallery && p.gallery.length) ? p.gallery : [null, null, null];
+    shots.slice(0,3).forEach(function(src, i){
+      var cell = el('div');
+      if (src){
+        var img = el('img'); img.src = src; img.alt = (p.name || '') + ' ' + (i+1); img.loading = 'lazy';
+        cell.appendChild(img);
+      } else {
+        cell.appendChild(artSvg(i === 1 ? 'layers' : (i === 2 ? 'slice' : p.art)));
+        cell.appendChild(el('span', null, 'صورة مؤقتة'));
+      }
+      gal.appendChild(cell);
+    });
+
+    /* sticky order bar */
+    var btn = document.getElementById('orderBtn');
+    var note = document.getElementById('orderNote');
+    btn.innerHTML = '<span>Order by Call</span>' + phoneIcon;
+    if (tel){
+      btn.href = 'tel:' + tel;
+      btn.classList.remove('is-off');
+      btn.setAttribute('data-cursor','link');
+    } else {
+      btn.removeAttribute('href');
+      btn.classList.add('is-off');
+      btn.setAttribute('aria-disabled','true');
+      note.textContent = 'الرقم لسه مش متسجل في البيانات';
+    }
+    document.body.classList.add('has-bar');
+
+    /* next product */
+    var next = products[(index + 1) % products.length];
+    var nx = document.getElementById('pNext');
+    nx.innerHTML = '';
+    var label = el('div');
+    label.appendChild(el('small', null, 'المنتج اللي بعده'));
+    var a = el('a', null, next.name || '—');
+    a.href = 'product.html?id=' + encodeURIComponent(next.id);
+    label.appendChild(a);
+    nx.appendChild(label);
+    var all = el('a', null, 'كل المنيو');
+    all.href = 'index.html#menu';
+    all.style.fontSize = '14px';
+    nx.appendChild(all);
+
+    if (window.Velora) window.Velora.reveal([document.getElementById('pPrice'), desc, document.querySelector('.p-specs')], 2);
+
+    var bar = document.getElementById('orderBar');
+    if (document.documentElement.classList.contains('is-ready')){
+      setTimeout(function(){ bar.classList.add('in'); }, 400);
+    } else {
+      document.addEventListener('velora:ready', function(){
+        setTimeout(function(){ bar.classList.add('in'); }, 400);
+      });
+    }
+  }
+
+  fetch('products.json', {cache:'no-cache'})
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(render)
+    .catch(function(){
+      var d = document.getElementById('pDesc');
+      if (d) d.appendChild(el('p', null, 'تعذّر تحميل ملف البيانات (products.json).'));
+    });
+})();
