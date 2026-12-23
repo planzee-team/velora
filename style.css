@@ -404,19 +404,19 @@ body.has-bar{padding-bottom:104px}
 /* ---------- pulsing call buttons (glow ring, driven by IntersectionObserver) ---------- */
 .card__cta,.order-btn{position:relative}
 .card__cta::after,.order-btn::after{
-  content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  content:'';position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
   border:1px solid var(--ink);opacity:0;transform:scale(1);
   will-change:opacity,transform;
 }
-.order-btn::after{inset:-2px}
+.order-btn::after{inset:-5px;border-color:var(--mocha)}
 .card__cta.is-pulsing::after,.order-btn.is-pulsing::after{
   animation:ctaRing 2.8s cubic-bezier(.4,0,.2,1) infinite;
   animation-delay:var(--pulse-delay,0s);
 }
 @keyframes ctaRing{
-  0%{opacity:.30;transform:scale(1)}
-  65%{opacity:0;transform:scale(1.045)}
-  100%{opacity:0;transform:scale(1.045)}
+  0%{opacity:.42;transform:scale(.985)}
+  60%{opacity:0;transform:scale(1.035)}
+  100%{opacity:0;transform:scale(1.035)}
 }
 @media (prefers-reduced-motion:reduce){
   .card__cta.is-pulsing::after,.order-btn.is-pulsing::after{animation:none;opacity:0}
