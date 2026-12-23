@@ -9,12 +9,12 @@
 <meta property="og:title" content="VELORA — Sweets">
 <meta property="og:description" content="VELORA sweets, Fayoum. Menu, story, and how to order by phone. First draft, placeholder content.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=1798059685">
+<link rel="stylesheet" href="style.css?v=1798059865">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__inner">
-    <div class="loader__mark"><img src="logo.jpg?v=1798059685" alt="" style="width:100%;height:100%;object-fit:contain"></div>
+    <div class="loader__mark"><img src="logo.jpg?v=1798059865" alt="" style="width:100%;height:100%;object-fit:contain"></div>
     <div class="loader__bar"><i id="loadBar"></i></div>
     <div class="loader__num"><span id="loadNum">0</span> / 100</div>
   </div>
@@ -39,7 +39,7 @@
   <section class="hero">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__inner">
-      <div class="hero__logo" data-reveal><img src="logo.jpg?v=1798059685" alt="VELORA — every spoonful leads you to happiness"></div>
+      <div class="hero__logo" data-reveal><img src="logo.jpg?v=1798059865" alt="VELORA — every spoonful leads you to happiness"></div>
       <p class="hero__eyebrow hero__eyebrow--ar" dir="rtl" lang="ar" data-reveal>اهلاً بيك في موقعنا الرسمي - أنزل تحت علشان تشوف كل منتجاتنا</p>
       <h1 class="mask"><span data-reveal>every spoonful leads you to happiness</span></h1>
       <div class="hero__foot" data-reveal>
@@ -92,41 +92,45 @@
       </div>
       <div class="story__panel" data-reveal>
         <div class="spin" aria-hidden="true"></div>
-        <img src="logo.jpg?v=1798059685" alt="VELORA">
+        <img src="logo.jpg?v=1798059865" alt="VELORA">
       </div>
     </div>
   </section>
 
   <section class="section wrap" id="contact">
     <p class="section__label mono" data-reveal>03 — Contact</p>
-    <h2 class="mask"><span class="contact__big" data-reveal>Order by call</span></h2>
+    <div class="contact__cta" data-reveal>
+      <a class="btn btn--order" id="cOrder" href="#contact" data-cursor="link"><span class="btn__dot"></span>Order by call</a>
+      <small class="contact__hint" id="cOrderHint">Phone number to be added</small>
+    </div>
     <div class="contact__grid" data-stagger>
       <dl class="contact__item">
         <dt>Phone</dt>
         <dd id="cPhone">—<small>placeholder</small></dd>
       </dl>
       <dl class="contact__item">
-        <dt>Instagram</dt>
-        <dd id="cInsta">—<small>placeholder</small></dd>
-      </dl>
-      <dl class="contact__item">
         <dt>Location</dt>
         <dd id="cAddress">—<small>placeholder</small></dd>
       </dl>
-      <dl class="contact__item">
-        <dt>Hours</dt>
-        <dd id="cHours">—<small>placeholder</small></dd>
-      </dl>
+    </div>
+    <div class="contact__social" data-stagger>
+      <a class="social is-placeholder" href="#" data-social="facebook"><span>Facebook</span><small>link to be added</small></a>
+      <a class="social is-placeholder" href="#" data-social="tiktok"><span>TikTok</span><small>link to be added</small></a>
+      <a class="social is-placeholder" href="#" data-social="instagram"><span>Instagram</span><small>link to be added</small></a>
     </div>
     <p class="contact__foot" data-reveal><b>No online orders.</b> Call or message, and pick up from the shop.</p>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="footer__brand"><img src="logo.jpg?v=1798059685" alt="VELORA"></div>
+  <div class="footer__brand"><img src="logo.jpg?v=1798059865" alt="VELORA"></div>
   <p>© 2026 VELORA — first draft. Content, prices and numbers are placeholders.</p>
+  <div class="powered">
+    <img src="planzee.jpg" alt="Planzee">
+    <p>Powered By : Planzee</p>
+  </div>
 </footer>
-<script src="app.js?v=1798059685" defer></script>
-<script src="home.js?v=1798059685" defer></script>
+<script src="app.js?v=1798059865" defer></script>
+<script src="home.js?v=1798059865" defer></script>
 </body>
 </html>
