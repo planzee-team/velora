@@ -374,13 +374,14 @@ body.has-bar{padding-bottom:104px}
 /* hero eyebrow — the one Arabic line (RTL inside an LTR page) */
 .hero__eyebrow--ar{
   font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
-  font-size:clamp(13px,1.55vw,17px);font-weight:500;letter-spacing:0;
-  line-height:1.9;color:var(--muted);direction:rtl;text-align:center;
+  font-size:clamp(16px,1.95vw,21px);font-weight:500;letter-spacing:0;
+  line-height:1.7;color:var(--muted);direction:rtl;text-align:center;
   max-width:none;margin-inline:auto;margin-bottom:clamp(14px,2vw,20px);
-  white-space:nowrap;
+  white-space:normal;
 }
-@media (max-width:520px){.hero__eyebrow--ar{font-size:12px}}
-@media (max-width:380px){.hero__eyebrow--ar{font-size:11px}}
+.hero__eyebrow--ar span{display:block}
+@media (max-width:520px){.hero__eyebrow--ar{font-size:15.5px;line-height:1.75}}
+@media (max-width:380px){.hero__eyebrow--ar{font-size:14.5px}}
 .story__text a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(62,42,34,.45);transition:text-decoration-color .25s var(--ease)}
 .story__text a:hover{text-decoration-color:var(--ink)}
 .contact__cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
