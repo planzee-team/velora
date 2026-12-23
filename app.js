@@ -6,10 +6,6 @@
 
   /* ---------- loader ---------- */
   var loader = document.getElementById('loader'),
-      bar = document.getElementById('loadBar'),
-      num = document.getElementById('loadNum'),
-      DUR = reduced ? 0 : 1000,
-      start = performance.now(),
       done = false;
 
   doc.classList.add('is-locked');
@@ -20,17 +16,17 @@
     if (loader) loader.classList.add('is-done');
     doc.classList.remove('is-locked');
     doc.classList.add('is-ready');
-    setTimeout(function(){ if (loader) loader.style.display = 'none'; }, 1100);
+    setTimeout(function(){ if (loader) loader.style.display = 'none'; }, 900);
     document.dispatchEvent(new CustomEvent('velora:ready'));
   }
-  function tick(now){
-    var p = Math.min(1, (now - start) / DUR), e = 1 - Math.pow(1 - p, 2.2);
-    if (bar) bar.style.transform = 'scaleX(' + e + ')';
-    if (num) num.textContent = Math.round(e * 100);
-    if (p < 1) requestAnimationFrame(tick); else finish();
-  }
-  if (loader){ requestAnimationFrame(tick); setTimeout(finish, 4500); }
-  else { finish(); }
+  if (loader && !reduced){
+    var t0 = performance.now();
+    (function waitOpen(){
+      var elapsed = performance.now() - t0;
+      if ((elapsed > 600 && document.readyState === 'complete') || elapsed > 1200) finish();
+      else requestAnimationFrame(waitOpen);
+    })();
+  } else { finish(); }
 
   /* ---------- reveal ---------- */
   function reveal(els, stagger){
