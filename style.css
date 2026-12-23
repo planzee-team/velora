@@ -401,27 +401,51 @@ body.has-bar{padding-bottom:104px}
 @media (max-width:520px){.powered img{height:56px}}
 .footer__domain{flex:1 1 100%;margin:0;padding-top:clamp(14px,2.4vw,20px);text-align:center;font-size:12px;letter-spacing:.24em;text-transform:lowercase;color:var(--ink)}
 
-/* ---------- pulsing call buttons (glow ring, driven by IntersectionObserver) ---------- */
+/* ---------- pulsing call buttons: the halo darkens and lightens (IntersectionObserver drives the class) ---------- */
 .card__cta,.order-btn{position:relative}
-.card__cta::after,.order-btn::after{
+.card__cta::before,.card__cta::after,
+.order-btn::before,.order-btn::after{
   content:'';position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;
-  border:1px solid rgba(62,42,34,.42);
-  box-shadow:0 0 0 4px rgba(62,42,34,.07), 0 8px 20px rgba(62,42,34,.10);
   opacity:0;transform:scale(1);will-change:opacity,transform;
 }
-.order-btn::after{
-  inset:-4px;border-color:rgba(255,255,255,.55);
-  box-shadow:0 0 0 4px rgba(62,42,34,.10), 0 10px 24px rgba(62,42,34,.18);
+/* light pass */
+.card__cta::before{
+  border:1px solid rgba(62,42,34,.20);
+  box-shadow:0 0 0 3px rgba(62,42,34,.04), 0 6px 16px rgba(62,42,34,.06);
 }
-.card__cta.is-pulsing::after,.order-btn.is-pulsing::after{
-  animation:ctaRing 2.8s cubic-bezier(.4,0,.2,1) infinite;
+/* dark pass */
+.card__cta::after{
+  border:1px solid rgba(62,42,34,.55);
+  box-shadow:0 0 0 4px rgba(62,42,34,.10), 0 8px 22px rgba(62,42,34,.16);
+}
+.order-btn::before,.order-btn::after{inset:-4px}
+.order-btn::before{
+  border:1px solid rgba(62,42,34,.22);
+  box-shadow:0 0 0 3px rgba(62,42,34,.05), 0 8px 20px rgba(62,42,34,.10);
+}
+.order-btn::after{
+  border:1px solid rgba(62,42,34,.85);
+  box-shadow:0 0 0 5px rgba(62,42,34,.14), 0 12px 28px rgba(62,42,34,.22);
+}
+.card__cta.is-pulsing::before,.order-btn.is-pulsing::before{
+  animation:ctaLight 3.2s cubic-bezier(.45,0,.55,1) infinite;
   animation-delay:var(--pulse-delay,0s);
 }
-@keyframes ctaRing{
-  0%{opacity:.95;transform:scale(.995)}
-  55%{opacity:0;transform:scale(1.035)}
-  100%{opacity:0;transform:scale(1.035)}
+.card__cta.is-pulsing::after,.order-btn.is-pulsing::after{
+  animation:ctaDark 3.2s cubic-bezier(.45,0,.55,1) infinite;
+  animation-delay:var(--pulse-delay,0s);
+}
+@keyframes ctaLight{
+  0%{opacity:1;transform:scale(1)}
+  50%{opacity:0;transform:scale(1.018)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes ctaDark{
+  0%{opacity:0;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.018)}
+  100%{opacity:0;transform:scale(1)}
 }
 @media (prefers-reduced-motion:reduce){
-  .card__cta.is-pulsing::after,.order-btn.is-pulsing::after{animation:none;opacity:0}
+  .card__cta.is-pulsing::before,.card__cta.is-pulsing::after,
+  .order-btn.is-pulsing::before,.order-btn.is-pulsing::after{animation:none;opacity:0}
 }
