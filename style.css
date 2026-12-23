@@ -412,3 +412,4 @@ body.has-bar{padding-bottom:104px}
 .powered img{width:auto;height:64px}
 .powered p{font-size:12px;letter-spacing:.06em;color:rgba(254,244,234,.8)}
 @media (max-width:520px){.powered img{height:56px}}
+.footer__domain{flex:1 1 100%;margin:0;padding-top:clamp(14px,2.4vw,20px);text-align:center;font-size:12px;letter-spacing:.24em;text-transform:lowercase;color:var(--ink)}
