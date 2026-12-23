@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فيلورا — حلويات</title>
+<meta name="description" content="فيلورا — حلويات بتتعمل بحب. المنيو، الحكاية، والتواصل. نسخة أولى للمراجعة.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="فيلورا — حلويات">
+<meta property="og:description" content="فيلورا — حلويات بتتعمل بحب. المنيو، الحكاية، والتواصل. نسخة أولى للمراجعة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23A08874'/%3E%3Cpath d='M13.5 18.7C31.75 40.8 68.25 40.8 86.5 18.7C68.25 48.4 31.75 48.4 13.5 18.7Z' fill='%23FEF4EA'/%3E%3Cpath d='M13.5 18.7C31.75 57.2 68.25 57.2 86.5 18.7C68.25 70.6 31.75 70.6 13.5 18.7Z' fill='%23FEF4EA'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="velora-mark" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#A08874"/>
+    <path d="M13.5 18.7 C31.75 40.8 68.25 40.8 86.5 18.7 C68.25 48.4 31.75 48.4 13.5 18.7 Z" fill="#FEF4EA"/>
+    <path d="M13.5 18.7 C31.75 57.2 68.25 57.2 86.5 18.7 C68.25 70.6 31.75 70.6 13.5 18.7 Z" fill="#FEF4EA"/>
+  </symbol>
+  <symbol id="art-layers" viewBox="0 0 100 100">
+    <rect x="14" y="30" width="72" height="13" rx="6.5" fill="#A08874"/>
+    <rect x="14" y="48" width="72" height="13" rx="6.5" fill="#3E2A22"/>
+    <rect x="14" y="66" width="72" height="11" rx="5.5" fill="#A08874" opacity=".55"/>
+    <circle cx="50" cy="18" r="5.5" fill="#A08874"/>
+  </symbol>
+  <symbol id="art-slice" viewBox="0 0 100 100">
+    <path d="M50 16 L86 80 H14 Z" fill="#A08874"/>
+    <path d="M50 44 L68 80 H32 Z" fill="#3E2A22" opacity=".8"/>
+    <circle cx="50" cy="16" r="5" fill="#3E2A22"/>
+  </symbol>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__mark"><svg viewBox="0 0 100 100"><use href="#velora-mark"/></svg></div>
+    <div class="loader__bar"><i id="loadBar"></i></div>
+    <div class="loader__num"><span id="loadNum">0</span> / 100</div>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label">شوف</span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="فيلورا — الرئيسية">
+    <svg viewBox="0 0 100 100"><use href="#velora-mark"/></svg>
+    <span>VELORA</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#menu">المنيو</a>
+    <a href="#story">الحكاية</a>
+    <a href="#identity">الهوية</a>
+    <a class="nav__cta" href="#contact">تواصل</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__ring" aria-hidden="true" id="heroRing"></div>
+    <div class="hero__inner">
+      <p class="hero__eyebrow mono" data-reveal>حلويات شرقية — الفيوم</p>
+      <div class="hero__mark" data-reveal><svg viewBox="0 0 100 100"><use href="#velora-mark"/></svg></div>
+      <h1 class="mask"><span data-reveal>فيلورا</span></h1>
+      <p class="hero__tag mask"><span data-reveal>كل معلقة توصّلك للسعادة</span></p>
+      <p class="hero__latin" data-reveal>Velora Sweets — Est. 2026</p>
+      <div class="hero__foot" data-reveal>
+        <a class="btn" href="#menu" data-cursor="link"><span class="btn__dot"></span> شوف المنيو</a>
+        <span class="hero__note">نسخة أولى · المحتوى مؤقت</span>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><span>انزل</span><i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__set">
+        <span>فيلورا</span><b></b><span>VELORA</span><b></b><span>حلويات</span><b></b><span>مخبوزات</span><b></b><span>شوكولاتة</span><b></b><span>هدايا</span><b></b>
+      </div>
+      <div class="marquee__set">
+        <span>فيلورا</span><b></b><span>VELORA</span><b></b><span>حلويات</span><b></b><span>مخبوزات</span><b></b><span>شوكولاتة</span><b></b><span>هدايا</span><b></b>
+      </div>
+    </div>
+  </div>
+
+  <section class="section wrap" id="menu">
+    <div class="section__head">
+      <div>
+        <p class="section__label mono" data-reveal>01 — المنيو</p>
+        <h2 class="mask"><span data-reveal>حلوياتنا</span></h2>
+      </div>
+      <p class="section__note" data-reveal>أسماء وأسعار مؤقتة<br>عشان تحكم على الشكل بس</p>
+    </div>
+    <div class="rule" data-reveal></div>
+    <div class="grid" id="grid" style="margin-top:clamp(24px,4vw,40px)"></div>
+  </section>
+
+  <section class="section wrap" id="story">
+    <div class="section__head">
+      <div>
+        <p class="section__label mono" data-reveal>02 — الحكاية</p>
+        <h2 class="mask"><span data-reveal>بنخبز الحلو بمزاج</span></h2>
+      </div>
+    </div>
+    <div class="story">
+      <div class="story__text">
+        <p data-reveal>فيلورا بدأت من مطبخ صغير في الفيوم، بوصفات بتتنقل من إيد لإيد، وبفكرة واحدة: الحلو مش بس طعم، الحلو لحظة.</p>
+        <p data-reveal>كل حاجة بتتعمل على قد الطلب، بمكونات طازة، وبالهدوء اللي تستحقه. النص ده مؤقت — بنستنى الحكاية الحقيقية منك.</p>
+        <div class="pillars" data-stagger>
+          <div class="pillar"><b>01</b><span>مكونات طازة</span></div>
+          <div class="pillar"><b>02</b><span>شغل يدوي</span></div>
+          <div class="pillar"><b>03</b><span>طلب مخصوص</span></div>
+        </div>
+      </div>
+      <div class="story__panel" data-reveal>
+        <div class="spin" aria-hidden="true"></div>
+        <svg class="logo-lock" viewBox="0 0 100 100"><use href="#velora-mark"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="identity">
+    <div class="identity">
+      <p class="section__label mono" data-reveal>03 — الهوية</p>
+      <h2 class="mask"><span data-reveal>الشكل اللي بنبدأ منه</span></h2>
+      <div class="identity__grid">
+        <div>
+          <div class="swatches" data-stagger>
+            <div class="swatch"><i style="background:#FFFFFF"></i><small>Paper</small><b>#FFFFFF</b></div>
+            <div class="swatch"><i style="background:#3E2A22"></i><small>Ink</small><b>#3E2A22</b></div>
+            <div class="swatch"><i style="background:#A08874"></i><small>Mocha</small><b>#A08874</b></div>
+            <div class="swatch"><i style="background:#FEF4EA"></i><small>Cream</small><b>#FEF4EA</b></div>
+          </div>
+          <dl class="spec">
+            <dt>الخط</dt>
+            <dd>El Messiri — عربي · وزن ٤٠٠ و ٧٠٠</dd>
+            <dt>الشعار</dt>
+            <dd>دايرة موكا + قوسين كريمي (مبدئي)</dd>
+          </dl>
+        </div>
+        <div class="identity__logo" data-reveal>
+          <svg viewBox="0 0 100 100"><use href="#velora-mark"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="contact">
+    <p class="section__label mono" data-reveal>04 — تواصل</p>
+    <h2 class="mask"><span class="contact__big" data-reveal>اطلب بالتليفون</span></h2>
+    <div class="contact__grid" data-stagger>
+      <dl class="contact__item">
+        <dt>تليفون</dt>
+        <dd id="cPhone">—<small>رقم مؤقت</small></dd>
+      </dl>
+      <dl class="contact__item">
+        <dt>إنستجرام</dt>
+        <dd id="cInsta">—<small>حساب مؤقت</small></dd>
+      </dl>
+      <dl class="contact__item">
+        <dt>المكان</dt>
+        <dd id="cAddress">—<small>العنوان مؤقت</small></dd>
+      </dl>
+      <dl class="contact__item">
+        <dt>المواعيد</dt>
+        <dd id="cHours">—<small>مواعيد مؤقتة</small></dd>
+      </dl>
+    </div>
+    <p class="contact__foot" data-reveal><b>مفيش طلبات أونلاين.</b> الطلبات بالتليفون أو رسالة، والاستلام من الفرع.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">
+    <svg viewBox="0 0 100 100"><use href="#velora-mark"/></svg>
+    <span>Velora</span>
+  </div>
+  <p>© ٢٠٢٦ فيلورا — نسخة أولى للمراجعة. المحتوى والأسعار والأرقام مؤقتة.</p>
+</footer>
+<script src="app.js" defer></script>
+<script src="home.js" defer></script>
+</body>
+</html>
