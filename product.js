@@ -1,6 +1,11 @@
 (function(){
   var params = new URLSearchParams(location.search);
   var id = params.get('id');
+  var LOGOV = (function(){
+    var l = document.querySelector('link[href*="style.css"]');
+    var m = l && l.getAttribute('href').match(/[?&]v=(\d+)/);
+    return m ? '?v=' + m[1] : '';
+  })();
   var phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
 
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -8,7 +13,7 @@
   function placeholder(tagText){
     var ph = el('div','card__ph');
     var im = el('img');
-    im.src = 'logo.jpg'; im.alt = ''; im.decoding = 'async';
+    im.src = 'logo.jpg' + LOGOV; im.alt = ''; im.decoding = 'async';
     ph.appendChild(im);
     ph.appendChild(el('span', null, tagText || 'Placeholder'));
     return ph;
