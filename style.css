@@ -372,3 +372,10 @@ body.has-bar{padding-bottom:104px}
   .hero__foot{margin-top:18px}
   .hero__scroll{bottom:10px}
 }
+
+/* hero: logo is the hero, the line under it is a quiet subtitle */
+.hero__logo{width:min(54vw,214px);margin-bottom:clamp(14px,2vw,22px)}
+.hero h1{font-size:clamp(17px,1.9vw,25px);font-weight:500;line-height:1.4;letter-spacing:0;max-width:26ch;margin-inline:auto;text-wrap:balance}
+.hero__eyebrow{margin-bottom:clamp(10px,1.4vw,14px)}
+.hero__foot{margin-top:clamp(26px,3.6vw,40px)}
+@media (max-width:520px){.hero__logo{width:min(52vw,168px)}.hero h1{font-size:17px;max-width:24ch}}
