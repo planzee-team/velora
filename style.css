@@ -164,7 +164,7 @@ h1,h2,h3,p{margin:0}
   border-block:1px solid var(--line);background:var(--cream);overflow:hidden;
   padding-block:14px;
 }
-.marquee__track{display:flex;width:max-content;animation:slide 34s linear infinite;will-change:transform}
+.marquee__track{display:flex;width:max-content;animation:slide 78s linear infinite;will-change:transform}
 .marquee:hover .marquee__track{animation-play-state:paused}
 .marquee__set{display:flex;align-items:center;gap:26px;padding-inline-end:26px}
 .marquee span{font-size:14px;letter-spacing:.22em;color:var(--ink);white-space:nowrap}
