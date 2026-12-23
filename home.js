@@ -11,7 +11,6 @@
     var im = el('img');
     im.src = 'logo.jpg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
     ph.appendChild(im);
-    ph.appendChild(el('span', null, 'Placeholder'));
     return ph;
   }
 

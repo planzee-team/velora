@@ -361,3 +361,6 @@ body.has-bar{padding-bottom:104px}
 .hero__eyebrow{margin-bottom:18px}
 .hero__scroll{bottom:10px;font-size:10px}
 .hero__scroll i{height:32px}
+
+.card__art{min-height:118px}
+.card__ph{gap:0}
