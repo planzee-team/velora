@@ -1,19 +1,17 @@
 (function(){
   var params = new URLSearchParams(location.search);
   var id = params.get('id');
-  var ART = {mark:'#velora-mark', layers:'#art-layers', slice:'#art-slice'};
-  var SVGNS = 'http://www.w3.org/2000/svg';
   var phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
 
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  function artSvg(key){
-    var svg = document.createElementNS(SVGNS,'svg');
-    svg.setAttribute('viewBox','0 0 100 100');
-    var use = document.createElementNS(SVGNS,'use');
-    use.setAttribute('href', ART[key] || ART.mark);
-    svg.appendChild(use);
-    return svg;
+  function placeholder(tagText){
+    var ph = el('div','card__ph');
+    var im = el('img');
+    im.src = 'logo.jpg'; im.alt = ''; im.decoding = 'async';
+    ph.appendChild(im);
+    ph.appendChild(el('span', null, tagText || 'Placeholder'));
+    return ph;
   }
 
   function fillMedia(node, p, tagText){
@@ -23,24 +21,27 @@
       img.src = p.image; img.alt = p.name || ''; img.decoding = 'async';
       node.appendChild(img);
     } else {
-      node.appendChild(artSvg(p.art));
-      node.appendChild(el('span','p-media__tag', tagText || 'صورة مؤقتة'));
+      node.appendChild(placeholder(tagText));
+      node.appendChild(el('span','p-media__tag', tagText || 'Placeholder image'));
     }
   }
 
   function render(data){
     var products = data.products || [];
-    var index = products.findIndex(function(p){ return p.id === id; });
+    var index = -1;
+    for (var i = 0; i < products.length; i++){ if (products[i].id === id){ index = i; break; } }
+
     if (index < 0){
-      document.getElementById('pName').textContent = 'المنتج مش موجود';
-      document.getElementById('pDesc').appendChild(el('p', null, 'المنتج ده مش في ملف البيانات. ارجع للمنيو واختار منتج تاني.'));
+      document.getElementById('pName').textContent = 'Product not found';
+      document.getElementById('pDesc').appendChild(el('p', null, 'This product is not in the data file. Go back to the menu and pick another one.'));
       return;
     }
+
     var p = products[index];
     var c = data.contact || {};
     var tel = c.phoneIntl || '';
 
-    document.title = (p.name || 'منتج') + ' — فيلورا';
+    document.title = (p.name || 'Product') + ' — VELORA';
 
     document.getElementById('pName').textContent = p.name || '—';
     document.getElementById('pPrice').textContent = p.price || '';
@@ -49,9 +50,9 @@
     desc.innerHTML = '';
     if (p.long) desc.appendChild(el('p', null, p.long));
     if (p.desc) desc.appendChild(el('p', null, p.desc));
-    if (!p.long && !p.desc) desc.appendChild(el('p', null, 'وصف مؤقت — النص الحقيقي هيتكتب هنا.'));
+    if (!p.long && !p.desc) desc.appendChild(el('p', null, 'Placeholder description — the real copy goes here.'));
 
-    fillMedia(document.getElementById('pMain'), p, 'صورة مؤقتة');
+    fillMedia(document.getElementById('pMain'), p, 'Placeholder image');
 
     /* reserved video slot — stays hidden until products.json carries a video */
     var vwrap = document.getElementById('pVideo');
@@ -63,23 +64,20 @@
       vid.setAttribute('playsinline','');
     }
 
-    /* gallery */
     var gal = document.getElementById('pGallery');
     gal.innerHTML = '';
     var shots = (p.gallery && p.gallery.length) ? p.gallery : [null, null, null];
-    shots.slice(0,3).forEach(function(src, i){
+    shots.slice(0,3).forEach(function(src){
       var cell = el('div');
       if (src){
-        var img = el('img'); img.src = src; img.alt = (p.name || '') + ' ' + (i+1); img.loading = 'lazy';
+        var img = el('img'); img.src = src; img.alt = p.name || ''; img.loading = 'lazy';
         cell.appendChild(img);
       } else {
-        cell.appendChild(artSvg(i === 1 ? 'layers' : (i === 2 ? 'slice' : p.art)));
-        cell.appendChild(el('span', null, 'صورة مؤقتة'));
+        cell.appendChild(placeholder('Placeholder'));
       }
       gal.appendChild(cell);
     });
 
-    /* sticky order bar */
     var btn = document.getElementById('orderBtn');
     var note = document.getElementById('orderNote');
     btn.innerHTML = '<span>Order by Call</span>' + phoneIcon;
@@ -91,21 +89,20 @@
       btn.removeAttribute('href');
       btn.classList.add('is-off');
       btn.setAttribute('aria-disabled','true');
-      note.textContent = 'الرقم لسه مش متسجل في البيانات';
+      note.textContent = 'Phone number not set in the data file yet';
     }
     document.body.classList.add('has-bar');
 
-    /* next product */
     var next = products[(index + 1) % products.length];
     var nx = document.getElementById('pNext');
     nx.innerHTML = '';
     var label = el('div');
-    label.appendChild(el('small', null, 'المنتج اللي بعده'));
+    label.appendChild(el('small', null, 'Next sweet'));
     var a = el('a', null, next.name || '—');
     a.href = 'product.html?id=' + encodeURIComponent(next.id);
     label.appendChild(a);
     nx.appendChild(label);
-    var all = el('a', null, 'كل المنيو');
+    var all = el('a', null, 'All sweets');
     all.href = 'index.html#menu';
     all.style.fontSize = '14px';
     nx.appendChild(all);
@@ -127,6 +124,6 @@
     .then(render)
     .catch(function(){
       var d = document.getElementById('pDesc');
-      if (d) d.appendChild(el('p', null, 'تعذّر تحميل ملف البيانات (products.json).'));
+      if (d) d.appendChild(el('p', null, 'Could not load the data file (products.json).'));
     });
 })();

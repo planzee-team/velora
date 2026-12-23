@@ -2,11 +2,18 @@
   var grid = document.getElementById('grid');
   if (!grid) return;
 
-  var ART = {mark:'#velora-mark', layers:'#art-layers', slice:'#art-slice'};
-  var SVGNS = 'http://www.w3.org/2000/svg';
   var phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
 
   function el(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+  function placeholder(){
+    var ph = el('div','card__ph');
+    var im = el('img');
+    im.src = 'logo.jpg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    ph.appendChild(im);
+    ph.appendChild(el('span', null, 'Placeholder'));
+    return ph;
+  }
 
   function buildCard(p, tel){
     var card = el('article','card');
@@ -23,12 +30,7 @@
       img.src = p.image; img.alt = p.name || ''; img.loading = 'lazy'; img.decoding = 'async';
       art.appendChild(img);
     } else {
-      var svg = document.createElementNS(SVGNS,'svg');
-      svg.setAttribute('viewBox','0 0 100 100');
-      var use = document.createElementNS(SVGNS,'use');
-      use.setAttribute('href', ART[p.art] || ART.mark);
-      svg.appendChild(use);
-      art.appendChild(svg);
+      art.appendChild(placeholder());
     }
 
     var info = el('div');
@@ -70,7 +72,7 @@
       cards.forEach(function(card){ grid.appendChild(card); });
       if (!items.length){
         var empty = el('p','grid__empty');
-        empty.textContent = 'ملف البيانات فاضي — ضيف منتجات في products.json.';
+        empty.textContent = 'No products in the data file yet — add them in products.json.';
         grid.appendChild(empty);
       }
       setText('cPhone', c.phone);
@@ -81,7 +83,7 @@
     })
     .catch(function(){
       var err = el('p','grid__empty');
-      err.textContent = 'تعذّر تحميل ملف البيانات (products.json).';
+      err.textContent = 'Could not load the data file (products.json).';
       grid.appendChild(err);
     });
 })();
