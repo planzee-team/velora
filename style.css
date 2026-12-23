@@ -363,3 +363,12 @@ body.has-bar{padding-bottom:104px}
 .card__ph{gap:0}
 
 .p-media__tag{display:none}
+
+@media (max-height:760px) and (min-width:700px){
+  .hero{padding:88px var(--pad) 56px}
+  .hero__logo{width:min(40vw,128px);margin-bottom:10px}
+  .hero__eyebrow{margin-bottom:14px}
+  .hero h1{font-size:clamp(30px,3.4vw,54px)}
+  .hero__foot{margin-top:18px}
+  .hero__scroll{bottom:10px}
+}
