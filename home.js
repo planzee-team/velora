@@ -44,6 +44,7 @@
       var cta = el('a','card__cta');
       cta.href = 'tel:' + tel;
       cta.setAttribute('data-cursor','link');
+      cta.setAttribute('data-pulse','');
       cta.innerHTML = '<span>Order by Call</span>' + phoneIcon;
       info.appendChild(cta);
     } else {
@@ -101,6 +102,7 @@
         }
       });
       if (window.Velora) window.Velora.reveal(cards, 3);
+      if (window.Velora && window.Velora.initPulse) window.Velora.initPulse();
     })
     .catch(function(){
       var err = el('p','grid__empty');

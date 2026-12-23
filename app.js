@@ -118,5 +118,35 @@
     window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: reduced ? 'auto' : 'smooth'});
   });
 
-  window.Velora = {reveal: reveal, reduced: reduced};
+  /* ---------- pulsing call buttons (IntersectionObserver + CSS) ---------- */
+  var pulseLive = [], pulseIO = null;
+  function initPulse(){
+    if (reduced || !('IntersectionObserver' in window)) return;
+    if (!pulseIO){
+      pulseIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var t = en.target;
+          if (en.isIntersecting){
+            if (t.classList.contains('is-off')) return;
+            var d = Math.min(pulseLive.length, 5) * 0.18;
+            t.style.setProperty('--pulse-delay', d.toFixed(2) + 's');
+            t.classList.add('is-pulsing');
+            if (pulseLive.indexOf(t) < 0) pulseLive.push(t);
+          } else {
+            t.classList.remove('is-pulsing');
+            var i = pulseLive.indexOf(t);
+            if (i > -1) pulseLive.splice(i,1);
+          }
+        });
+      }, {threshold:0.4});
+    }
+    [].slice.call(document.querySelectorAll('[data-pulse]')).forEach(function(e){
+      if (e.getAttribute('data-pulse-on')) return;
+      e.setAttribute('data-pulse-on','');
+      pulseIO.observe(e);
+    });
+  }
+
+  window.Velora = {reveal: reveal, reduced: reduced, initPulse: initPulse};
+  initPulse();
 })();

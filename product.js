@@ -96,6 +96,7 @@
       note.textContent = 'Phone number not set in the data file yet';
     }
     document.body.classList.add('has-bar');
+    if (window.Velora && window.Velora.initPulse) window.Velora.initPulse();
 
     var next = products[(index + 1) % products.length];
     var nx = document.getElementById('pNext');
