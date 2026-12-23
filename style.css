@@ -397,3 +397,5 @@ body.has-bar{padding-bottom:104px}
 }
 @media (max-width:520px){.hero__eyebrow--ar{font-size:12px}}
 @media (max-width:380px){.hero__eyebrow--ar{font-size:11px}}
+.story__text a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(62,42,34,.45);transition:text-decoration-color .25s var(--ease)}
+.story__text a:hover{text-decoration-color:var(--ink)}
