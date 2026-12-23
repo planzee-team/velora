@@ -113,7 +113,6 @@
   var pbar = document.getElementById('progressBar'),
       nav = document.getElementById('nav'),
       heroMark = document.querySelector('.hero__mark'),
-      heroRing = document.getElementById('heroRing'),
       heroInner = document.querySelector('.hero__inner'),
       ticking = false;
 
@@ -125,7 +124,6 @@
     if (nav) nav.classList.toggle('is-stuck', y > 40);
     if (heroMark && !reduced){
       heroMark.style.transform = 'translate3d(0,' + (y * 0.12) + 'px,0)';
-      if (heroRing) heroRing.style.transform = 'translate(-50%,-50%) scale(' + (1 + Math.min(y/1400, .22)) + ')';
       if (heroInner){
         heroInner.style.transform = 'translate3d(0,' + (y * 0.05) + 'px,0)';
         heroInner.style.opacity = String(Math.max(0, 1 - y/620));
