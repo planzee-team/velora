@@ -1,8 +1,8 @@
 {
   "_note": "Everything here is a placeholder. Add a product: add one object to products. Remove one: delete its object. Phone: set contact.phoneIntl and every Order by Call button goes live. Images: put a path in image (e.g. img/tart.jpg) and gallery. Video is optional.",
   "contact": {
-    "phone": "",
-    "phoneIntl": "",
+    "phone": "+20 11 57645263",
+    "phoneIntl": "+201157645263",
     "address": "Faiyum, Egypt",
     "socials": {
       "facebook": "",
