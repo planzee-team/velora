@@ -485,10 +485,27 @@ body.has-bar{padding-bottom:104px}
 }
 
 /* ---------- Arabic text: right-to-left, Cairo ---------- */
-[dir="auto"]{text-align:start;unicode-bidi:isolate}
+[dir="auto"]{text-align:center;unicode-bidi:isolate}
 #pName[dir="auto"],.p-desc p[dir="auto"]{font-family:'Cairo',sans-serif;font-weight:700;line-height:1.8;letter-spacing:0}
-[dir="rtl"]{text-align:start}
+[dir="rtl"]{text-align:center}
 .card h3[dir="auto"],.card__sub[dir="auto"],.p-title[dir="auto"],.p-desc[dir="auto"],.p-long[dir="auto"]{
   font-family:'Cairo','Manrope',sans-serif;font-weight:700;line-height:1.75;letter-spacing:0;
 }
 .card__price{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- centered typography (no text hugging the sides) ---------- */
+body{text-align:center}
+.section__head{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.4vw,14px)}
+.section__head>div{text-align:center}
+.section__note{margin-inline:auto}
+.story{text-align:center}
+.story__panel{margin-inline:auto}
+.footer{justify-content:center;text-align:center;row-gap:10px}
+.footer__brand{justify-content:center}
+.p-head,.p-price,.p-desc,.p-specs,.p-next,.p-back{text-align:center}
+.p-desc{margin-inline:auto}
+.card__row{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.card__sub{text-align:center}
+.card__cta{justify-content:center}
+.order-bar{justify-content:center}
+.order-btn{margin-inline:auto}
