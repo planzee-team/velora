@@ -111,7 +111,7 @@ h1,h2,h3,p{margin:0}
 }
 .hero--img .hero__veil{opacity:1}
 .hero--img .hero__logo img{mix-blend-mode:multiply}
-.hero__inner{position:relative;z-index:2}
+.hero__inner{position:relative}
 .hero__scroll{z-index:2}
 
 /* ---------- hero ---------- */
