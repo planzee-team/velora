@@ -97,6 +97,23 @@ h1,h2,h3,p{margin:0}
 .js .rule{transform:scaleX(0);transition:transform 1.2s var(--ease-out)}
 .js .rule.in{transform:scaleX(1)}
 
+/* ---------- hero background image (managed from the admin "Images" section) ---------- */
+.hero__bg{
+  position:absolute;inset:0;z-index:0;background-position:center;background-size:cover;background-repeat:no-repeat;
+  opacity:0;transform:scale(1.05);transition:opacity 1.6s var(--ease),transform 3s var(--ease);
+}
+.hero__bg.is-on{opacity:1;transform:none}
+.hero__veil{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease);
+  background:
+    radial-gradient(80% 64% at 50% 44%, rgba(254,244,234,.84) 0%, rgba(254,244,234,.56) 46%, rgba(254,244,234,.20) 78%, rgba(254,244,234,0) 100%),
+    linear-gradient(180deg, rgba(254,244,234,.58) 0%, rgba(254,244,234,.12) 34%, rgba(254,244,234,.42) 76%, var(--cream) 100%);
+}
+.hero--img .hero__veil{opacity:1}
+.hero--img .hero__logo img{mix-blend-mode:multiply}
+.hero__inner{position:relative;z-index:2}
+.hero__scroll{z-index:2}
+
 /* ---------- hero ---------- */
 .hero{
   position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
@@ -449,4 +466,15 @@ body.has-bar{padding-bottom:104px}
 @media (prefers-reduced-motion:reduce){
   .card__cta.is-pulsing::before,.card__cta.is-pulsing::after,
   .order-btn.is-pulsing::before,.order-btn.is-pulsing::after{animation:none;opacity:0}
+}
+
+/* ---------- optional section background (Images slot) ---------- */
+.section--img{position:relative;isolation:isolate}
+.section--img::before{
+  content:"";position:absolute;inset:0;z-index:-1;background-image:var(--band-img);background-size:cover;background-position:center;
+  opacity:.5;
+}
+.section--img::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,var(--cream) 0%,rgba(254,244,234,.72) 18%,rgba(254,244,234,.72) 82%,var(--cream) 100%);
 }

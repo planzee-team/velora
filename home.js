@@ -62,9 +62,10 @@
     if (e) e.textContent = val || '—';
   }
 
-  fetch('products.json', {cache:'no-cache'})
+  window.Velora.loadProducts()
     .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(data){
+      if (window.Velora && window.Velora.applyImages) window.Velora.applyImages(data.images);
       var c = data.contact || {};
       var tel = c.phoneIntl || '';
       var items = data.products || [];

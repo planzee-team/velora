@@ -169,6 +169,32 @@
       .catch(function(){ clearTimeout(timer); return local(); });
   }
 
-  window.Velora = {reveal: reveal, reduced: reduced, initPulse: initPulse, loadProducts: loadProducts};
+
+  /* ---------- site images (hero + section slots), managed from the admin panel ---------- */
+  function applyImages(images){
+    if (!images || typeof images !== 'object') return;
+    var hero = images.hero;
+    var heroEl = document.querySelector('.hero');
+    var bg = document.getElementById('heroBg');
+    if (hero && bg && heroEl){
+      var pre = new Image();
+      pre.onload = function(){
+        bg.style.backgroundImage = 'url("' + hero + '")';
+        bg.classList.add('is-on');
+        heroEl.classList.add('hero--img');
+      };
+      pre.src = hero;
+    }
+    ['menu','story','contact'].forEach(function(key){
+      var sec = document.getElementById(key);
+      var src = images[key];
+      if (sec && src){
+        sec.style.setProperty('--band-img','url("' + src + '")');
+        sec.classList.add('section--img');
+      }
+    });
+  }
+
+  window.Velora = {reveal: reveal, reduced: reduced, initPulse: initPulse, loadProducts: loadProducts, applyImages: applyImages};
   initPulse();
 })();

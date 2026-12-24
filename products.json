@@ -211,5 +211,8 @@
    "gallery": [],
    "video": ""
   }
- ]
+ ],
+ "images": {
+  "hero": "hero.jpg"
+ }
 }
