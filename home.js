@@ -34,10 +34,11 @@
 
     var info = el('div');
     var row = el('div','card__row');
-    var h = el('h3'); h.textContent = p.name || '—';
+    var h = el('h3'); h.textContent = p.name || '—'; h.setAttribute('dir','auto');
     var price = el('span','card__price'); price.textContent = p.price || '';
     row.appendChild(h); row.appendChild(price);
-    var sub = el('p','card__sub'); sub.textContent = p.desc || '';
+    var sub = el('p','card__sub'); sub.textContent = p.desc || ''; sub.setAttribute('dir','auto');
+    if (/[\u0600-\u06FF]/.test(p.name || '')) row.setAttribute('dir','rtl');
     info.appendChild(row); info.appendChild(sub);
 
     if (tel){

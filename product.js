@@ -48,12 +48,13 @@
     document.title = (p.name || 'Product') + ' — VELORA';
 
     document.getElementById('pName').textContent = p.name || '—';
+    document.getElementById('pName').setAttribute('dir','auto');
     document.getElementById('pPrice').textContent = p.price || '';
 
     var desc = document.getElementById('pDesc');
     desc.innerHTML = '';
-    if (p.long) desc.appendChild(el('p', null, p.long));
-    if (p.desc) desc.appendChild(el('p', null, p.desc));
+    if (p.long) { var lp = el('p', null, p.long); lp.setAttribute('dir','auto'); desc.appendChild(lp); }
+    if (p.desc) { var sp = el('p', null, p.desc); sp.setAttribute('dir','auto'); desc.appendChild(sp); }
     if (!p.long && !p.desc) desc.appendChild(el('p', null, 'Placeholder description — the real copy goes here.'));
 
     fillMedia(document.getElementById('pMain'), p, 'Placeholder image');
