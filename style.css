@@ -106,11 +106,11 @@ h1,h2,h3,p{margin:0}
 .hero__veil{
   position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease);
   background:
-    radial-gradient(80% 64% at 50% 44%, rgba(254,244,234,.84) 0%, rgba(254,244,234,.56) 46%, rgba(254,244,234,.20) 78%, rgba(254,244,234,0) 100%),
+    radial-gradient(80% 64% at 50% 44%, rgba(254,244,234,.84) 0%, rgba(254,244,234,.62) 46%, rgba(254,244,234,.20) 78%, rgba(254,244,234,0) 100%),
     linear-gradient(180deg, rgba(254,244,234,.58) 0%, rgba(254,244,234,.12) 34%, rgba(254,244,234,.42) 76%, var(--cream) 100%);
 }
 .hero--img .hero__veil{opacity:1}
-.hero--img .hero__logo{width:min(30vw,120px);position:relative}
+.hero--img .hero__logo{position:relative}
 .hero--img .hero__logo::before{
   content:"";position:absolute;inset:-26% -34%;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(254,244,234,.95),rgba(254,244,234,.6) 58%,rgba(254,244,234,0) 100%);
