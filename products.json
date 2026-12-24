@@ -210,6 +210,13 @@
    "image": "",
    "gallery": [],
    "video": ""
+  },
+  {
+   "id": "zz-render-test",
+   "name": "ZZ Render Test",
+   "desc": "temp",
+   "price": "1",
+   "gallery": []
   }
  ]
 }
