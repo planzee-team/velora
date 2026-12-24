@@ -9,6 +9,18 @@
   var phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
 
 
+  function num(v){
+    var m = String(v == null ? '' : v).replace(/[^\d.]/g, '');
+    var n = parseFloat(m);
+    return isFinite(n) ? n : 0;
+  }
+
+  function discountPct(p){
+    var before = num(p.priceBefore), after = num(p.price);
+    if (before > 0 && after > 0 && after < before) return Math.round((before - after) / before * 100);
+    return 0;
+  }
+
   function fixArabic(t){
     if (!t || !/[\u0600-\u06FF]/.test(t)) return t;
     return String(t)
@@ -57,7 +69,12 @@
 
     document.getElementById('pName').textContent = fixArabic(p.name) || '—';
     document.getElementById('pName').setAttribute('dir','auto');
-    document.getElementById('pPrice').textContent = p.price || '';
+    var pct = discountPct(p);
+    var priceEl = document.getElementById('pPrice');
+    priceEl.className = 'p-price price-set';
+    priceEl.innerHTML = '';
+    if (pct > 0){ var oldP = el('s','price-old'); oldP.textContent = p.priceBefore || ''; priceEl.appendChild(oldP); }
+    var nowP = el('span','price-new', p.price || ''); priceEl.appendChild(nowP);
 
     var desc = document.getElementById('pDesc');
     desc.innerHTML = '';
@@ -65,7 +82,15 @@
     if (p.desc) { var sp = el('p', null, fixArabic(p.desc)); sp.setAttribute('dir','auto'); desc.appendChild(sp); }
     if (!p.long && !p.desc) desc.appendChild(el('p', null, 'Placeholder description — the real copy goes here.'));
 
-    fillMedia(document.getElementById('pMain'), p, 'Placeholder image');
+    var mainMedia = document.getElementById('pMain');
+    fillMedia(mainMedia, p, 'Placeholder image');
+    if (pct > 0){
+      var badge = el('span','badge-discount');
+      badge.textContent = '\u062E\u0635\u0645 ' + pct + '%';
+      badge.setAttribute('dir','rtl');
+      badge.setAttribute('lang','ar');
+      mainMedia.appendChild(badge);
+    }
 
     /* reserved video slot — stays hidden until products.json carries a video */
     var vwrap = document.getElementById('pVideo');

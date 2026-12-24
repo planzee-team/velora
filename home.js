@@ -5,6 +5,19 @@
   var phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
 
 
+  function num(v){
+    var m = String(v == null ? '' : v).replace(/[^\d.]/g, '');
+    var n = parseFloat(m);
+    return isFinite(n) ? n : 0;
+  }
+
+  /* discount % = round((before - after) / before * 100); 0 when there is no real discount */
+  function discountPct(p){
+    var before = num(p.priceBefore), after = num(p.price);
+    if (before > 0 && after > 0 && after < before) return Math.round((before - after) / before * 100);
+    return 0;
+  }
+
   function fixArabic(t){
     if (!t || !/[\u0600-\u06FF]/.test(t)) return t;
     return String(t)
@@ -40,11 +53,23 @@
       art.appendChild(placeholder());
     }
 
+    var pct = discountPct(p);
+    if (pct > 0){
+      var badge = el('span','badge-discount');
+      badge.textContent = '\u062E\u0635\u0645 ' + pct + '%';
+      badge.setAttribute('dir','rtl');
+      badge.setAttribute('lang','ar');
+      art.appendChild(badge);
+    }
+
     var info = el('div');
     var row = el('div','card__row');
     var h = el('h3'); h.textContent = fixArabic(p.name) || '—'; h.setAttribute('dir','auto');
-    var price = el('span','card__price'); price.textContent = p.price || '';
-    row.appendChild(h); row.appendChild(price);
+    var priceWrap = el('span','price-set');
+    if (pct > 0){ var oldP = el('s','price-old'); oldP.textContent = p.priceBefore || ''; priceWrap.appendChild(oldP); }
+    var price = el('span','card__price price-new'); price.textContent = p.price || '';
+    priceWrap.appendChild(price);
+    row.appendChild(h); row.appendChild(priceWrap);
     var sub = el('p','card__sub'); sub.textContent = fixArabic(p.desc) || ''; sub.setAttribute('dir','auto');
     if (/[\u0600-\u06FF]/.test(p.name || '')) row.setAttribute('dir','rtl');
     info.appendChild(row); info.appendChild(sub);

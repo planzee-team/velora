@@ -491,3 +491,19 @@ body.has-bar{padding-bottom:104px}
   font-family:'Cairo','Manrope',sans-serif;font-weight:700;line-height:1.75;letter-spacing:0;
 }
 .card__price{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- discount price + badge ---------- */
+.price-set{display:inline-flex;align-items:baseline;gap:9px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.price-old{font-size:.84em;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(62,42,34,.55);font-weight:400}
+.price-new{font-weight:600}
+.badge-discount{
+  position:absolute;top:10px;right:10px;z-index:2;
+  display:inline-flex;align-items:center;
+  background:var(--ink);color:var(--cream);
+  font-family:'Cairo','Manrope',sans-serif;font-weight:700;font-size:12px;line-height:1;
+  padding:7px 12px;border-radius:100px;direction:rtl;unicode-bidi:isolate;letter-spacing:0;
+  box-shadow:0 8px 18px -10px rgba(62,42,34,.6);pointer-events:none;
+}
+@media (max-width:520px){.badge-discount{font-size:11px;padding:6px 10px;top:8px;right:8px}}
+.p-media .badge-discount{top:14px;right:14px;font-size:13px;padding:8px 14px}
+.p-price .price-old{font-size:.8em}
