@@ -486,6 +486,7 @@ body.has-bar{padding-bottom:104px}
 
 /* ---------- Arabic text: right-to-left, Cairo ---------- */
 [dir="auto"]{text-align:start;unicode-bidi:isolate}
+#pName[dir="auto"],.p-desc p[dir="auto"]{font-family:'Cairo',sans-serif;font-weight:700;line-height:1.8;letter-spacing:0}
 [dir="rtl"]{text-align:start}
 .card h3[dir="auto"],.card__sub[dir="auto"],.p-title[dir="auto"],.p-desc[dir="auto"],.p-long[dir="auto"]{
   font-family:'Cairo','Manrope',sans-serif;font-weight:700;line-height:1.75;letter-spacing:0;
