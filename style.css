@@ -110,7 +110,11 @@ h1,h2,h3,p{margin:0}
     linear-gradient(180deg, rgba(254,244,234,.58) 0%, rgba(254,244,234,.12) 34%, rgba(254,244,234,.42) 76%, var(--cream) 100%);
 }
 .hero--img .hero__veil{opacity:1}
-.hero--img .hero__logo img{mix-blend-mode:multiply}
+.hero--img .hero__logo{width:min(30vw,120px);position:relative}
+.hero--img .hero__logo::before{
+  content:"";position:absolute;inset:-26% -34%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(254,244,234,.95),rgba(254,244,234,.6) 58%,rgba(254,244,234,0) 100%);
+}
 .hero__inner{position:relative}
 .hero__scroll{z-index:2}
 

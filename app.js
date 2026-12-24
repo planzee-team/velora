@@ -183,6 +183,11 @@
         bg.style.backgroundImage = 'url("' + hero + '")';
         bg.classList.add('is-on');
         heroEl.classList.add('hero--img');
+        var lg = heroEl.querySelector('.hero__logo img');
+        if (lg && !lg.getAttribute('data-alpha')) {
+          lg.setAttribute('data-alpha', '1');
+          lg.setAttribute('src', 'logo-alpha.webp');
+        }
       };
       pre.src = hero;
     }
