@@ -147,6 +147,28 @@
     });
   }
 
-  window.Velora = {reveal: reveal, reduced: reduced, initPulse: initPulse};
+  /* ---------- products: the admin API first, the bundled file as fallback ---------- */
+  var API_BASE = 'https://velora-api-kjlb.onrender.com';
+  function loadProducts(){
+    function local(){
+      return fetch('products.json', {cache:'no-cache'}).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+    if (!API_BASE || !('fetch' in window)) return local();
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 2500);
+    return fetch(API_BASE.replace(/\/+$/, '') + '/api/products', {signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(data){
+        clearTimeout(timer);
+        if (!data || !Array.isArray(data.products) || !data.products.length) return local();
+        return data;
+      })
+      .catch(function(){ clearTimeout(timer); return local(); });
+  }
+
+  window.Velora = {reveal: reveal, reduced: reduced, initPulse: initPulse, loadProducts: loadProducts};
   initPulse();
 })();
