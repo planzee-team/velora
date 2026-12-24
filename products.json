@@ -69,7 +69,8 @@
    "price": "EGP 65",
    "image": "",
    "gallery": [],
-   "video": ""
+   "video": "",
+   "section": "ordinary"
   },
   {
    "id": "mango-cheesecake",
@@ -79,7 +80,8 @@
    "price": "EGP 105",
    "image": "",
    "gallery": [],
-   "video": ""
+   "video": "",
+   "section": "ordinary"
   },
   {
    "id": "chocolate-cake",
@@ -89,7 +91,8 @@
    "price": "EGP 140",
    "image": "",
    "gallery": [],
-   "video": ""
+   "video": "",
+   "section": "ordinary"
   },
   {
    "id": "chocolate-muffin",
@@ -99,7 +102,8 @@
    "price": "EGP 55",
    "image": "",
    "gallery": [],
-   "video": ""
+   "video": "",
+   "section": "ordinary"
   },
   {
    "id": "red-velvet",
@@ -109,107 +113,8 @@
    "price": "EGP 130",
    "image": "",
    "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "date-maamoul",
-   "name": "Date Maamoul",
-   "desc": "Box of twelve",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 90",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "honey-cake",
-   "name": "Honey Cake",
-   "desc": "Cinnamon and walnuts",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 95",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "lotus-cheesecake",
-   "name": "Lotus Cheesecake",
-   "desc": "Extra lotus sauce",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 115",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "nutella-croissant",
-   "name": "Nutella Croissant",
-   "desc": "Baked fresh every morning",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 45",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "baklava",
-   "name": "Baklava",
-   "desc": "Pistachio and honey",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 125",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "rice-pudding",
-   "name": "Rice Pudding",
-   "desc": "Cream and nuts",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 50",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "chocolate-eclair",
-   "name": "Chocolate Eclair",
-   "desc": "Four pieces",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 80",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "macaron",
-   "name": "Macaron",
-   "desc": "Box of six, mixed colours",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 135",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "cinnamon-roll",
-   "name": "Cinnamon Roll",
-   "desc": "Sugar and cinnamon",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 60",
-   "image": "",
-   "gallery": [],
-   "video": ""
-  },
-  {
-   "id": "vanilla-cupcake",
-   "name": "Vanilla Cupcake",
-   "desc": "Four pieces",
-   "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 70",
-   "image": "",
-   "gallery": [],
-   "video": ""
+   "video": "",
+   "section": "ordinary"
   }
  ]
 }
