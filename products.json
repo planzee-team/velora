@@ -220,20 +220,9 @@
    "image": "",
    "gallery": [],
    "video": ""
-  },
-  {
-   "id": "p-my19i5wu-947c",
-   "name": "منتج اختبار",
-   "desc": "اختبار الحفظ من اللوحة",
-   "long": "",
-   "price": "100",
-   "priceBefore": "130",
-   "image": "https://planzee-team.github.io/velora/img/p-my19htm3-99f421.jpg",
-   "gallery": []
   }
  ],
  "images": {
-  "hero": "https://planzee-team.github.io/velora/img/p-my0woe9g-b5c0cd.png",
-  "menu": "https://planzee-team.github.io/velora/img/p-my19jmcg-1e3e10.jpg"
+  "hero": "https://planzee-team.github.io/velora/img/p-my0woe9g-b5c0cd.png"
  }
 }
