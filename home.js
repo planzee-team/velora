@@ -68,12 +68,27 @@
       var c = data.contact || {};
       var tel = c.phoneIntl || '';
       var items = data.products || [];
-      var cards = items.map(function(p){ return buildCard(p, tel); });
+      var fresh = [], ordinary = [];
+      items.forEach(function(p){ (p.section === 'ordinary' ? ordinary : fresh).push(p); });
+
+      var cards = fresh.map(function(p){ return buildCard(p, tel); });
       cards.forEach(function(card){ grid.appendChild(card); });
       if (!items.length){
         var empty = el('p','grid__empty');
         empty.textContent = 'No products in the data file yet — add them in products.json.';
         grid.appendChild(empty);
+      }
+
+      var gridOrd = document.getElementById('gridOrdinary');
+      var ordCards = ordinary.map(function(p){ return buildCard(p, tel); });
+      if (gridOrd){
+        if (ordCards.length){
+          ordCards.forEach(function(card){ gridOrd.appendChild(card); });
+        } else {
+          var note = el('p','grid__empty');
+          note.textContent = 'Products for this section will be added here.';
+          gridOrd.appendChild(note);
+        }
       }
       setText('cPhone', c.phone);
       setText('cAddress', c.address);
@@ -101,7 +116,7 @@
           a.addEventListener('click', function(ev){ ev.preventDefault(); });
         }
       });
-      if (window.Velora) window.Velora.reveal(cards, 3);
+      if (window.Velora) window.Velora.reveal(cards.concat(ordCards), 3);
       if (window.Velora && window.Velora.initPulse) window.Velora.initPulse();
     })
     .catch(function(){
