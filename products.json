@@ -16,7 +16,7 @@
    "name": "المعصوب المصري",
    "desc": "المعصوب المصري يحاكي المنتج السعودي اليمني \"المعصوب\" ولكن بلمسات من براند فيلورا.",
    "long": "مزيج شهي من الموز بالحليب والتمر، وقطع الموز والتمر اللذيذة التي تنساب بين المكونات المخلوطة، يكتمل بخلطة فيلورا السرية من الكريمة، ليمنحك مذاقًا يبعث السعادة ويحسّن مزاجك.",
-   "price": "EGP 90",
+   "price": "90",
    "image": "https://planzee-team.github.io/velora/img/p-my0wulh8-9a77d3.jpg",
    "gallery": [
     "https://planzee-team.github.io/velora/img/p-my0wfave-ad2f5c.jpg",
@@ -24,15 +24,15 @@
     "https://planzee-team.github.io/velora/img/p-my0wkz3k-e08745.jpg"
    ],
    "video": "",
-   "priceBefore": "115 EGP"
+   "priceBefore": "115"
   },
   {
    "id": "basbousa",
    "name": "مكرونة بشاميل حلو",
    "desc": "منتج جديد من إبداعات براند فيلورا - لن تشعر بالمذاق إلا اذا قمت بعيش لحظات تذوقه ليتحول مزاجك للأفضل.",
    "long": "مكرونة بشاميل حلوة، حيث يلتقي صوص البشاميل الحلو، القريب في مذاقه من المهلبية، مع مكونات أخرى، مثل الكيك الغارق في المكوّن السري الخاص ببراند فيلورا: كريمة فيلورا اللذيذة، والموز المغطّى بالنوتيلا. تتناغم هذه الطبقات معًا لتمنحك مذاقًا مميزًا يحسّن مزاجك ويعزلك عن العالم الخارجي وضوضائه.",
-   "priceBefore": "EGP 100",
-   "price": "EGP 75",
+   "priceBefore": "100",
+   "price": "75",
    "image": "https://planzee-team.github.io/velora/img/p-my0z19zl-f2062c.jpg",
    "gallery": [
     "https://planzee-team.github.io/velora/img/p-my0z102c-f6ad2b.png",
@@ -46,7 +46,7 @@
    "name": "Pistachio Cake",
    "desc": "Pistachio and cream",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 120",
+   "price": "120",
    "image": "",
    "gallery": [],
    "video": ""
@@ -56,7 +56,7 @@
    "name": "Kunafa Fingers",
    "desc": "Crisp dessert, honey",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 85",
+   "price": "85",
    "image": "",
    "gallery": [],
    "video": ""
@@ -66,7 +66,7 @@
    "name": "Almond Brownie",
    "desc": "One piece, serves two",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 110",
+   "price": "110",
    "image": "",
    "gallery": [],
    "video": ""
@@ -76,7 +76,7 @@
    "name": "Oat Cookies",
    "desc": "Box of six",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 65",
+   "price": "65",
    "image": "",
    "gallery": [],
    "video": ""
@@ -86,7 +86,7 @@
    "name": "Mango Cheesecake",
    "desc": "Fresh mango layer",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 105",
+   "price": "105",
    "image": "",
    "gallery": [],
    "video": ""
@@ -96,7 +96,7 @@
    "name": "Chocolate Cake",
    "desc": "Three layers, cream",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 140",
+   "price": "140",
    "image": "",
    "gallery": [],
    "video": ""
@@ -106,7 +106,7 @@
    "name": "Chocolate Muffin",
    "desc": "Two in a box",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 55",
+   "price": "55",
    "image": "",
    "gallery": [],
    "video": ""
@@ -116,7 +116,7 @@
    "name": "Red Velvet",
    "desc": "Cream cheese frosting",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 130",
+   "price": "130",
    "image": "",
    "gallery": [],
    "video": ""
@@ -126,7 +126,7 @@
    "name": "Date Maamoul",
    "desc": "Box of twelve",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 90",
+   "price": "90",
    "image": "",
    "gallery": [],
    "video": ""
@@ -136,7 +136,7 @@
    "name": "Honey Cake",
    "desc": "Cinnamon and walnuts",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 95",
+   "price": "95",
    "image": "",
    "gallery": [],
    "video": ""
@@ -146,7 +146,7 @@
    "name": "Lotus Cheesecake",
    "desc": "Extra lotus sauce",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 115",
+   "price": "115",
    "image": "",
    "gallery": [],
    "video": ""
@@ -156,7 +156,7 @@
    "name": "Nutella Croissant",
    "desc": "Baked fresh every morning",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 45",
+   "price": "45",
    "image": "",
    "gallery": [],
    "video": ""
@@ -166,7 +166,7 @@
    "name": "Baklava",
    "desc": "Pistachio and honey",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 125",
+   "price": "125",
    "image": "",
    "gallery": [],
    "video": ""
@@ -176,7 +176,7 @@
    "name": "Rice Pudding",
    "desc": "Cream and nuts",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 50",
+   "price": "50",
    "image": "",
    "gallery": [],
    "video": ""
@@ -186,7 +186,7 @@
    "name": "Chocolate Eclair",
    "desc": "Four pieces",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 80",
+   "price": "80",
    "image": "",
    "gallery": [],
    "video": ""
@@ -196,7 +196,7 @@
    "name": "Macaron",
    "desc": "Box of six, mixed colours",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 135",
+   "price": "135",
    "image": "",
    "gallery": [],
    "video": ""
@@ -206,7 +206,7 @@
    "name": "Cinnamon Roll",
    "desc": "Sugar and cinnamon",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 60",
+   "price": "60",
    "image": "",
    "gallery": [],
    "video": ""
@@ -216,7 +216,7 @@
    "name": "Vanilla Cupcake",
    "desc": "Four pieces",
    "long": "Placeholder description — the real product copy goes here.",
-   "price": "EGP 70",
+   "price": "70",
    "image": "",
    "gallery": [],
    "video": ""

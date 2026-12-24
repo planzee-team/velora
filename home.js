@@ -11,6 +11,13 @@
     return isFinite(n) ? n : 0;
   }
 
+  /* prices are stored as digits; the site shows "EGP 85". Legacy "EGP 85" values are cleaned on read. */
+  function priceLabel(v){
+    var n = num(v);
+    if (!n) return String(v == null ? '' : v);
+    return 'EGP ' + String(n);
+  }
+
   /* discount % = round((before - after) / before * 100); 0 when there is no real discount */
   function discountPct(p){
     var before = num(p.priceBefore), after = num(p.price);
@@ -66,8 +73,8 @@
     var row = el('div','card__row');
     var h = el('h3'); h.textContent = fixArabic(p.name) || '—'; h.setAttribute('dir','auto');
     var priceWrap = el('span','price-set');
-    if (pct > 0){ var oldP = el('s','price-old'); oldP.textContent = p.priceBefore || ''; priceWrap.appendChild(oldP); }
-    var price = el('span','card__price price-new'); price.textContent = p.price || '';
+    if (pct > 0){ var oldP = el('s','price-old'); oldP.textContent = priceLabel(p.priceBefore); priceWrap.appendChild(oldP); }
+    var price = el('span','card__price price-new'); price.textContent = priceLabel(p.price);
     priceWrap.appendChild(price);
     row.appendChild(h); row.appendChild(priceWrap);
     var sub = el('p','card__sub'); sub.textContent = fixArabic(p.desc) || ''; sub.setAttribute('dir','auto');

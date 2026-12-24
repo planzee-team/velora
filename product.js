@@ -15,6 +15,12 @@
     return isFinite(n) ? n : 0;
   }
 
+  function priceLabel(v){
+    var n = num(v);
+    if (!n) return String(v == null ? '' : v);
+    return 'EGP ' + String(n);
+  }
+
   function discountPct(p){
     var before = num(p.priceBefore), after = num(p.price);
     if (before > 0 && after > 0 && after < before) return Math.round((before - after) / before * 100);
@@ -73,8 +79,8 @@
     var priceEl = document.getElementById('pPrice');
     priceEl.className = 'p-price price-set';
     priceEl.innerHTML = '';
-    if (pct > 0){ var oldP = el('s','price-old'); oldP.textContent = p.priceBefore || ''; priceEl.appendChild(oldP); }
-    var nowP = el('span','price-new', p.price || ''); priceEl.appendChild(nowP);
+    if (pct > 0){ var oldP = el('s','price-old'); oldP.textContent = priceLabel(p.priceBefore); priceEl.appendChild(oldP); }
+    var nowP = el('span','price-new', priceLabel(p.price)); priceEl.appendChild(nowP);
 
     var desc = document.getElementById('pDesc');
     desc.innerHTML = '';
