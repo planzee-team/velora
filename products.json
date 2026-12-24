@@ -213,6 +213,7 @@
   }
  ],
  "images": {
-  "hero": "hero.jpg"
+  "hero": "hero.jpg",
+  "menu": "hero.jpg"
  }
 }
