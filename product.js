@@ -124,8 +124,7 @@
     }
   }
 
-  fetch('products.json', {cache:'no-cache'})
-    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  window.Velora.loadProducts()
     .then(render)
     .catch(function(){
       var d = document.getElementById('pDesc');
