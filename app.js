@@ -164,7 +164,8 @@
       .then(function(data){
         clearTimeout(timer);
         if (!data || !Array.isArray(data.products) || !data.products.length) return local();
-        return data;
+        if (data.images && Object.keys(data.images).length) return data;
+        return local().then(function(l){ data.images = (l && l.images) || {}; return data; }).catch(function(){ return data; });
       })
       .catch(function(){ clearTimeout(timer); return local(); });
   }
