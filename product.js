@@ -8,6 +8,14 @@
   })();
   var phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
 
+
+  function fixArabic(t){
+    if (!t || !/[\u0600-\u06FF]/.test(t)) return t;
+    return String(t)
+      .replace(/"([^"]*)"/g, '\u00AB$1\u00BB')
+      .replace(/\s-\s/g, ' \u2014 ');
+  }
+
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   function placeholder(tagText){
@@ -47,14 +55,14 @@
 
     document.title = (p.name || 'Product') + ' — VELORA';
 
-    document.getElementById('pName').textContent = p.name || '—';
+    document.getElementById('pName').textContent = fixArabic(p.name) || '—';
     document.getElementById('pName').setAttribute('dir','auto');
     document.getElementById('pPrice').textContent = p.price || '';
 
     var desc = document.getElementById('pDesc');
     desc.innerHTML = '';
-    if (p.long) { var lp = el('p', null, p.long); lp.setAttribute('dir','auto'); desc.appendChild(lp); }
-    if (p.desc) { var sp = el('p', null, p.desc); sp.setAttribute('dir','auto'); desc.appendChild(sp); }
+    if (p.long) { var lp = el('p', null, fixArabic(p.long)); lp.setAttribute('dir','auto'); desc.appendChild(lp); }
+    if (p.desc) { var sp = el('p', null, fixArabic(p.desc)); sp.setAttribute('dir','auto'); desc.appendChild(sp); }
     if (!p.long && !p.desc) desc.appendChild(el('p', null, 'Placeholder description — the real copy goes here.'));
 
     fillMedia(document.getElementById('pMain'), p, 'Placeholder image');
